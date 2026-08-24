@@ -60,7 +60,7 @@ lm_eval \
   --output_path /tmp/eval_out-5gtcCE \
   --log_samples \
   --tasks gsm8k \
-  --model_args "model=${MODEL_PATH},base_url=http://0.0.0.0:8776/v1/chat/completions,api_key=EMPTY,eos_string=</s>,max_retries=5,num_concurrent=128,timeout=1800,tokenized_requests=False,max_length=32768" \
+  --model_args "model=${MODEL_PATH},base_url=http://0.0.0.0:8900/v1/chat/completions,api_key=EMPTY,eos_string=</s>,max_retries=5,num_concurrent=128,timeout=1800,tokenized_requests=False,max_length=32768" \
   --gen_kwargs max_tokens=16384,temperature=0,top_p=1 2>&1 | tee lm_eval.log
 
 ```
