@@ -29,6 +29,7 @@ podman stop xyt_docker ; podman rm xyt_docker
 export HIP_VISIBLE_DEVICES=0,1,2,3
 export MODEL_PATH=/shared/data/amd_int/models/gpt-oss-120b
 export SERVE_PORT=8900
+export TRACE_DIR=/home/yuxu/trace
 ```
 
 ```bash
@@ -48,7 +49,8 @@ vllm serve ${MODEL_PATH} \
   --gpu-memory-utilization 0.8 \
   --max-num-batched-tokens 16384 \
   --max-model-len 16384 \
-  --no-enable-prefix-caching
+  --no-enable-prefix-caching \
+  --profiler-config "{\"profiler\":\"torch\",\"torch_profiler_dir\":\"${TRACE_DIR}\",\"torch_profiler_with_stack\":false,\"torch_profiler_use_gzip\":true}"
 
 ```
 
