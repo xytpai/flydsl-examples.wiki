@@ -23,7 +23,7 @@ podman exec -it --privileged xyt_docker /bin/bash
 podman stop xyt_docker ; podman rm xyt_docker
 ```
 
-#### 2. Serve model
+#### 2. Serve Model
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3
@@ -52,7 +52,7 @@ vllm serve ${MODEL_PATH} \
 
 ```
 
-#### 3. Eval model
+#### 3. Eval Model
 
 ```bash
 lm_eval \
@@ -63,5 +63,30 @@ lm_eval \
   --tasks gsm8k \
   --model_args "model=${MODEL_PATH},base_url=http://0.0.0.0:${SERVE_PORT}/v1/chat/completions,api_key=EMPTY,eos_string=</s>,max_retries=5,num_concurrent=128,timeout=1800,tokenized_requests=False,max_length=32768" \
   --gen_kwargs max_tokens=16384,temperature=0,top_p=1 2>&1 | tee lm_eval.log
+
+```
+
+#### 4. Bench Profile
+
+```bash
+ISL=8192
+OSL=1024
+CONC=16
+
+python -m atom.benchmarks.benchmark_serving \
+  --model=${MODEL_PATH} \
+  --backend=vllm \
+  --base-url=http://localhost:8776 \
+  --dataset-name=random \
+  --random-input-len="${ISL}" \
+  --random-output-len="${OSL}" \
+  --random-range-ratio=0.8 \
+  --num-prompts=$(( CONC * 10 )) \
+  --max-concurrency="${CONC}" \
+  --request-rate=inf \
+  --ignore-eos \
+  --save-result \
+  --use-chat-template \
+  --percentile-metrics="ttft,tpot,itl,e2el"
 
 ```
