@@ -28,6 +28,7 @@ podman stop xyt_docker ; podman rm xyt_docker
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3
 export MODEL_PATH=/shared/data/amd_int/models/gpt-oss-120b
+export SERVE_PORT=8900
 ```
 
 ```bash
@@ -36,7 +37,7 @@ export TORCHINDUCTOR_CACHE_DIR=/root/.cache/inductor
 
 vllm serve ${MODEL_PATH} \
   --host localhost \
-  --port 8900 \
+  --port ${SERVE_PORT}\
   --async-scheduling \
   --load-format fastsafetensors \
   --compilation-config '{"cudagraph_mode": "FULL_AND_PIECEWISE"}' \
@@ -60,7 +61,7 @@ lm_eval \
   --output_path /tmp/eval_out-5gtcCE \
   --log_samples \
   --tasks gsm8k \
-  --model_args "model=${MODEL_PATH},base_url=http://0.0.0.0:8900/v1/chat/completions,api_key=EMPTY,eos_string=</s>,max_retries=5,num_concurrent=128,timeout=1800,tokenized_requests=False,max_length=32768" \
+  --model_args "model=${MODEL_PATH},base_url=http://0.0.0.0:${SERVE_PORT}/v1/chat/completions,api_key=EMPTY,eos_string=</s>,max_retries=5,num_concurrent=128,timeout=1800,tokenized_requests=False,max_length=32768" \
   --gen_kwargs max_tokens=16384,temperature=0,top_p=1 2>&1 | tee lm_eval.log
 
 ```
