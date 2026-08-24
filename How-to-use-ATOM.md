@@ -76,7 +76,7 @@ CONC=16
 python -m atom.benchmarks.benchmark_serving \
   --model=${MODEL_PATH} \
   --backend=vllm \
-  --base-url=http://localhost:8776 \
+  --base-url=http://localhost:${SERVE_PORT}\
   --dataset-name=random \
   --random-input-len="${ISL}" \
   --random-output-len="${OSL}" \
