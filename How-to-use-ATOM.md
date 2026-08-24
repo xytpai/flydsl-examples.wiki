@@ -27,11 +27,14 @@ podman stop xyt_docker ; podman rm xyt_docker
 
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3
-model_path=/shared/data/amd_int/models/gpt-oss-120b
+export MODEL_PATH=/shared/data/amd_int/models/gpt-oss-120b
+```
+
+```bash
 export VLLM_CACHE_ROOT=/root/.cache/vllm
 export TORCHINDUCTOR_CACHE_DIR=/root/.cache/inductor
- 
-vllm serve ${model_path} \
+
+vllm serve ${MODEL_PATH} \
   --host localhost \
   --port 8900 \
   --async-scheduling \
@@ -57,7 +60,7 @@ lm_eval \
   --output_path /tmp/eval_out-5gtcCE \
   --log_samples \
   --tasks gsm8k \
-  --model_args 'model=/shared/data/amd_int/models/MiniMax-M3-MXFP8,base_url=http://0.0.0.0:8776/v1/chat/completions,api_key=EMPTY,eos_string=</s>,max_retries=5,num_concurrent=128,timeout=1800,tokenized_requests=False,max_length=32768' \
-  --gen_kwargs max_tokens=16384,temperature=0,top_p=1 2>&1 | tee m3-mxfp8-accuracy.log
+  --model_args "model=${MODEL_PATH},base_url=http://0.0.0.0:8776/v1/chat/completions,api_key=EMPTY,eos_string=</s>,max_retries=5,num_concurrent=128,timeout=1800,tokenized_requests=False,max_length=32768" \
+  --gen_kwargs max_tokens=16384,temperature=0,top_p=1 2>&1 | tee lm_eval.log
 
 ```
