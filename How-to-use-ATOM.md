@@ -69,10 +69,10 @@ lm_eval \
 #### 4. Bench Profile
 
 ```bash
-ISL=8192
-OSL=16
-CONC=1
-NUM_PROMPTS=1
+ISL=1024
+OSL=32
+CONC=16
+NUM_PROMPTS=16
 
 python -m atom.benchmarks.benchmark_serving \
   --model="${MODEL_PATH}" \
