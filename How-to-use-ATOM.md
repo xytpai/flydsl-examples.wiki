@@ -70,23 +70,23 @@ lm_eval \
 
 ```bash
 ISL=8192
-OSL=1024
-CONC=16
+OSL=16
+CONC=1
+NUM_PROMPTS=1
 
 python -m atom.benchmarks.benchmark_serving \
-  --model=${MODEL_PATH} \
+  --model="${MODEL_PATH}" \
   --backend=vllm \
-  --base-url=http://localhost:${SERVE_PORT}\
+  --base-url="http://localhost:${SERVE_PORT}" \
   --dataset-name=random \
   --random-input-len="${ISL}" \
   --random-output-len="${OSL}" \
-  --random-range-ratio=0.8 \
-  --num-prompts=$(( CONC * 10 )) \
+  --random-range-ratio=1.0 \
+  --num-prompts="${NUM_PROMPTS}" \
   --max-concurrency="${CONC}" \
   --request-rate=inf \
   --ignore-eos \
-  --save-result \
   --use-chat-template \
-  --percentile-metrics="ttft,tpot,itl,e2el"
+  --profile
 
 ```
