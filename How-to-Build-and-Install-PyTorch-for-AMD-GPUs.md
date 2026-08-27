@@ -18,6 +18,6 @@ env \
   USE_C10D_NCCL=0 \
   CMAKE_DISABLE_FIND_PACKAGE_rccl=ON \
   CMAKE_POLICY_VERSION_MINIMUM=3.5 \
-  python -m pip install --no-build-isolation -v -e .
+  python -m pip install --no-build-isolation -v -e . 2>&1 | tee log
 
 ```
