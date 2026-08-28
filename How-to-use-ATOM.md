@@ -25,6 +25,8 @@ podman stop xyt_docker ; podman rm xyt_docker
 
 #### 2. Serve Model
 
+https://github.com/ROCm/ATOM/tree/main/recipes
+
 ```bash
 export HIP_VISIBLE_DEVICES=0,1,2,3
 export MODEL_PATH=/shared/data/amd_int/models/gpt-oss-120b
