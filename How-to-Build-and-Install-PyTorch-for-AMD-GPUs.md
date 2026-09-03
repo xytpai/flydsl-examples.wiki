@@ -21,3 +21,14 @@ env \
   python -m pip install --no-build-isolation -v -e . 2>&1 | tee log
 
 ```
+
+## Meet errors?
+
+```bash
+ls -l /usr/lib/x86_64-linux-gnu/libhsa-runtime64.so* /opt/rocm/lib/libhsa-runtime64.so*
+sudo apt remove -y libhsa-runtime64-1   # distro HSA, not ROCm's
+cd /home/yuxu/pytorch/build
+ninja
+cd /home/yuxu/pytorch
+pip install -e . --no-build-isolation
+```
