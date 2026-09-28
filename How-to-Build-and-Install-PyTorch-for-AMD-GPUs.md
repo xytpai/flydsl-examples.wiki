@@ -31,4 +31,7 @@ cd /home/yuxu/pytorch/build
 ninja
 cd /home/yuxu/pytorch
 pip install -e . --no-build-isolation
+
+# for rccl missing error
+apt-get install --reinstall -y rccl
 ```
