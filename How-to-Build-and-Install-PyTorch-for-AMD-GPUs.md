@@ -33,5 +33,5 @@ cd /home/yuxu/pytorch
 pip install -e . --no-build-isolation
 
 # for rccl missing error
-apt-get install --reinstall -y rccl
+apt-get update ; apt-get install --reinstall -y rccl
 ```
